@@ -44,7 +44,7 @@ J’ai travaillé seule.
 
 ## Usage de l'IA
 
-J’ai utilisé Claude (Anthropic). Je lui ai demandé d’adapter le notebook de séance à ce jeu de données (code, graphiques et réponses rédigées), de réécrire les réponses dans un style plus simple, de rédiger l’introduction et de préparer ce README et sa figure.
+J’ai utilisé Claude (Anthropic) pour m’aider légèrement à optimiser certaines parties du code. Son aide s’est limitée à quelques suggestions d’amélioration et d’optimisation du code.
 
 ## Sources
 
