@@ -1,4 +1,4 @@
-# Les centrales électriques dans le monde
+# Les centrales électriques du monde : taille, âge et combustible
 
 **Équipe :** Chaima Abaoub · Statistiques exploratoires · décembre 2026
 
@@ -6,37 +6,38 @@
 
 ## Question
 
-J’ai voulu décrire les centrales électriques du monde à partir de leurs variables, surtout numériques. Comment la puissance installée est-elle répartie ? Est-elle liée à la production d’électricité ?
+J’ai voulu savoir si la taille des centrales change selon leur combustible et leur année de mise en service. Je me suis aussi demandé si les combustibles sont les mêmes dans toutes les régions du monde.
 
 ## Jeu de données
 
-Les données viennent de la Global Power Plant Database du World Resources Institute (licence CC BY 4.0), où une ligne représente une centrale électrique. J’ai gardé les 34 936 lignes et construit 8 variables à partir du fichier `catalogue/centrales/donnees.csv`.
+Les données viennent de la Global Power Plant Database du World Resources Institute (licence CC BY 4.0), où une ligne représente une centrale électrique. Après la préparation, j’ai gardé les 34 936 lignes.
 
 ## Reproduire l'analyse
 
-```bash
+```
 git clone https://github.com/chaima810/stats-exploratoires-modele.git
 cd stats-exploratoires-modele
 pip install -r requirements.txt
-jupyter lab notebooks/Statistiques_exploratoires_centrales.ipynb
+jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Puis, dans Jupyter : Noyau → Redémarrer et tout exécuter.
 
 ## Résultats clés
 
-1. La puissance est très asymétrique : moyenne de 163 MW contre une médiane de 16,7 MW.
-2. La puissance et la production 2019 sont fortement corrélées aux États-Unis (r = 0,85).
-3. La production 2019 n’est connue que pour 9 659 centrales, toutes aux États-Unis.
+1. La puissance dépend fortement du combustible : médiane de 600 MW pour le charbon contre 5,8 MW pour le solaire (η² = 0,34).
+2. Les centrales récentes sont un peu plus petites (ρ = -0,26), mais le lien disparaît presque pour le solaire seul (ρ = 0,02).
+3. La répartition des combustibles change selon la région, avec un lien modéré (V de Cramér = 0,20).
 
-![Distribution de la puissance installée](figures/distribution_puissance.png)
+![Puissance selon le combustible](figures/puissance_par_combustible.png)
 
-*En échelle logarithmique, on voit que la plupart des centrales sont petites et que quelques-unes atteignent plusieurs milliers de MW.*
+*En échelle logarithmique, les centrales à charbon sont nettement plus grandes que les centrales solaires.*
 
 ## Limites
 
-- Les conclusions sur la production ne concernent que les États-Unis.
-- La base ne recense que les centrales d’au moins 1 MW, avec une couverture inégale selon les pays, et n’est plus mise à jour depuis début 2022.
+* La base ne contient que les centrales recensées, à partir de 1 MW, avec une couverture différente selon les pays.
+* L’année de mise en service manque pour la moitié des centrales.
+* Ce sont des données observées, les liens ne prouvent pas de causalité.
 
 ## Répartition du travail
 
@@ -48,5 +49,5 @@ J’ai utilisé Claude (Anthropic) pour m’aider légèrement à optimiser cert
 
 ## Sources
 
-- Données : Global Energy Observatory, Google, KTH Royal Institute of Technology in Stockholm, Enipedia, World Resources Institute. *Global Power Plant Database*, 2021. https://github.com/wri/global-power-plant-database. Licence CC BY 4.0.
-- Code repris d'un site ou d'un tutoriel : aucun. Pour le code écrit avec Claude, voir la partie « Usage de l'IA ».
+* Données : Global Energy Observatory, Google, KTH Royal Institute of Technology in Stockholm, Enipedia, World Resources Institute. *Global Power Plant Database*, 2021. https://github.com/wri/global-power-plant-database. Licence CC BY 4.0.
+* Code repris d'un site ou d'un tutoriel : aucun. Modèle de notebook fourni pour le cours.
