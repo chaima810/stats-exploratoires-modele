@@ -10,7 +10,7 @@ J’ai voulu décrire les centrales électriques du monde à partir de leurs var
 
 ## Jeu de données
 
-Les données viennent de la Global Power Plant Database du World Resources Institute (licence CC BY 4.0), où une ligne représente une centrale électrique. J’ai gardé les 34 936 lignes et construit 8 variables à partir de la base.
+Les données viennent de la Global Power Plant Database du World Resources Institute (licence CC BY 4.0), où une ligne représente une centrale électrique. J’ai gardé les 34 936 lignes et construit 8 variables à partir du fichier `catalogue/centrales/donnees.csv`.
 
 ## Reproduire l'analyse
 
@@ -21,7 +21,7 @@ pip install -r requirements.txt
 jupyter lab notebooks/Statistiques_exploratoires_centrales.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Une connexion internet est nécessaire, car le notebook lit les données sur le GitHub du WRI.
+Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 ## Résultats clés
 
